@@ -4,86 +4,211 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vidzora AI - Free AI Video Maker</title>
-<meta name="description" content="Create videos from text and photos with Vidzora AI. Your online creative video studio.">
+<title>Vidzora AI - Free Online Video Maker</title>
+<meta name="description" content="Create amazing videos with Vidzora AI. Turn photos into videos and explore AI video creation ideas.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#090d1c;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b45}
-.logo{font-size:27px;font-weight:bold;color:#a78bfa}
-nav a{color:white;text-decoration:none;margin-left:22px}
-.hero{text-align:center;padding:75px 20px 55px;background:radial-gradient(ellipse at top,#30215f,#090d1c 70%)}
-.hero h1{font-size:clamp(35px,6vw,60px);margin-bottom:18px}
-.hero h1 span{color:#a78bfa}
-.hero p{color:#c5c8dc;font-size:17px;line-height:1.7;max-width:650px;margin:auto}
-.badge{display:inline-block;background:#252044;color:#c4b5fd;padding:9px 17px;border-radius:30px;margin-bottom:22px}
-.container{max-width:1050px;margin:35px auto;padding:20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.card{background:#141a30;border:1px solid #303653;border-radius:18px;padding:26px}
-.card h2{font-size:23px;margin:12px 0}
-.card p{color:#b9bfd4;line-height:1.6;margin-bottom:20px}
-.icon{font-size:40px}
-button{width:100%;padding:14px;border:0;border-radius:10px;background:linear-gradient(90deg,#7c3aed,#4f46e5);color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:18px}
-button:hover{opacity:.88}
-.features{text-align:center;padding:40px 15px}
-.features h2{font-size:29px;margin-bottom:20px}
-.features p{color:#b9bfd4;line-height:2}
-.note{font-size:13px!important;color:#fbbf24!important;margin-top:12px}
-footer{text-align:center;padding:30px;color:#8f96ad;border-top:1px solid #252b45;margin-top:40px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#090817;
+  color:white;
+  line-height:1.6;
+}
+header{
+  padding:20px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#100d25;
+  border-bottom:1px solid #30234d;
+}
+.logo{
+  font-size:26px;
+  font-weight:bold;
+  color:#e879f9;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-size:14px;
+}
+.hero{
+  text-align:center;
+  padding:90px 20px;
+  background:radial-gradient(circle at top,#54218a,#15102c 55%,#090817);
+}
+.hero h1{
+  font-size:48px;
+  margin-bottom:15px;
+}
+.hero h1 span{color:#e879f9}
+.hero p{
+  max-width:650px;
+  margin:0 auto 28px;
+  color:#ddd4ef;
+  font-size:18px;
+}
+.buttons{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.btn{
+  display:inline-block;
+  padding:14px 25px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#9333ea,#ec4899);
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+.btn.secondary{
+  background:transparent;
+  border:1px solid #d879f9;
+}
+section{
+  padding:65px 7%;
+  text-align:center;
+}
+.section-title{
+  font-size:32px;
+  margin-bottom:12px;
+}
+.section-text{
+  color:#c8bfd9;
+  margin-bottom:30px;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+  max-width:1000px;
+  margin:auto;
+}
+.card{
+  background:#17132d;
+  padding:30px 22px;
+  border:1px solid #382653;
+  border-radius:18px;
+}
+.card .emoji{font-size:40px}
+.card h3{margin:12px 0;color:#e9a4ff}
+.card p{color:#c9c1d8;font-size:14px}
+.video-section{
+  background:#110d25;
+}
+.video-box{
+  max-width:850px;
+  margin:25px auto 0;
+  padding:12px;
+  border:1px solid #a855f7;
+  border-radius:18px;
+  background:#1b1435;
+}
+video{
+  width:100%;
+  display:block;
+  border-radius:12px;
+}
+footer{
+  text-align:center;
+  padding:28px 15px;
+  background:#070611;
+  color:#bdb3ce;
+  border-top:1px solid #30234d;
+}
+footer a{color:#e879f9;text-decoration:none}
 @media(max-width:600px){
-header{padding:18px;flex-direction:column;gap:14px}
-nav a{margin:0 8px;font-size:14px}
-.hero{padding-top:50px}
+  header{flex-direction:column;gap:12px}
+  nav a{margin:0 7px}
+  .hero h1{font-size:35px}
+  .hero{padding:65px 15px}
+  .section-title{font-size:26px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">✦ Vidzora AI</div>
-<nav>
-<a href="#text">Text to Video</a>
-<a href="#photos">Photos to Video</a>
-</nav>
+  <div class="logo">✦ Vidzora AI</div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="editor.html">Photo Video</a>
+    <a href="text-to-video.html">AI Video</a>
+  </nav>
 </header>
 
-<section class="hero">
-<div class="badge">✦ Your Creative AI Studio</div>
-<h1>Turn Your Ideas Into <span>Amazing Videos</span></h1>
-<p>Create amazing videos from your imagination and favourite photos. Bring your creative ideas to life with Vidzora AI.</p>
-</section>
-
-<main class="container">
-<div class="cards">
-
-<section class="card" id="text">
-<div class="icon">✨</div>
-<h2>AI Text to Video</h2>
-<p>Write your idea and prepare a prompt for AI video generation.</p>
-<button onclick="window.location.href='text-to-video.html'">Create Video from Text</button>
-<p class="note">AI video generation connection is coming soon.</p>
-</section>
-
-<section class="card" id="photos">
-<div class="icon">🖼️</div>
-<h2>Photos to Video</h2>
-<p>Upload multiple photos, add background music and create your slideshow video.</p>
-<button onclick="window.location.href='editor.html'">Start Creating Video</button>
-</section>
-
+<div class="hero">
+  <h1>Create Videos with <span>Vidzora AI</span></h1>
+  <p>
+    Turn your photos into beautiful videos and explore
+    creative AI video ideas. Your imagination, your videos!
+  </p>
+  <div class="buttons">
+    <a class="btn" href="editor.html">🎬 Photos to Video</a>
+    <a class="btn secondary" href="text-to-video.html">✨ AI Text to Video</a>
+  </div>
 </div>
 
-<section class="features">
-<h2>Why Choose Vidzora AI?</h2>
-<p>✦ Easy-to-use video creation tools</p>
-<p>✦ Create slideshow videos from photos</p>
-<p>✦ Add your own background music</p>
-<p>✦ AI video features coming soon</p>
+<section>
+  <h2 class="section-title">Create Amazing Videos</h2>
+  <p class="section-text">Choose your creative video-making experience.</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📸</div>
+      <h3>Photos to Video</h3>
+      <p>Turn your favorite photos into slideshow videos with music.</p>
+      <br>
+      <a class="btn" href="editor.html">Start Creating</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🤖</div>
+      <h3>AI Text to Video</h3>
+      <p>Write your video idea and prepare a creative AI video prompt.</p>
+      <br>
+      <a class="btn" href="text-to-video.html">Explore AI Video</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌟</div>
+      <h3>Creative Content</h3>
+      <p>Prepare video ideas for YouTube, Instagram and social media.</p>
+    </div>
+  </div>
 </section>
-</main>
+
+<section class="video-section">
+  <h2 class="section-title">🎥 Discover Vidzora AI</h2>
+  <p class="section-text">
+    Watch our promotional video and explore our creative vision.
+  </p>
+
+  <div class="video-box">
+    <video controls playsinline preload="metadata">
+      <source src="ai-video-maker-for-social-media-create-professional-videos-in-60-seconds-with-vidzora-ai.mp4" type="video/mp4">
+      Your browser does not support this video.
+    </video>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">Your Ideas. Your Creativity.</h2>
+  <p class="section-text">
+    Start creating videos with Vidzora AI today.
+  </p>
+  <div class="buttons">
+    <a class="btn" href="editor.html">Start Making Videos</a>
+  </div>
+</section>
 
 <footer>
-© 2026 Vidzora AI. All Rights Reserved.
+  <p>© 2026 Vidzora AI. All Rights Reserved.</p>
+  <p>Creative Video Making Made Simple.</p>
 </footer>
 
 </body>
