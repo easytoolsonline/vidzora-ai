@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidzora AI - Photo Video Maker</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d1c;color:white;font-family:Arial,sans-serif}
+header{padding:20px;text-align:center;background:#141a30;border-bottom:1px solid #343957}
+header a{color:#c4b5fd;text-decoration:none}
+main{max-width:850px;margin:30px auto;padding:18px}
+h1{text-align:center;color:#c4b5fd}
+.panel{background:#141a30;padding:22px;border:1px solid #343957;border-radius:16px;margin:20px 0}
+label{display:block;margin:16px 0 8px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:9px;background:#090f21;color:white;border:1px solid #49516e}
+button{padding:13px 18px;border:0;border-radius:9px;background:#7544e8;color:white;font-weight:bold;cursor:pointer;margin-top:14px}
+button:disabled{opacity:.5}
+#previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.thumb{width:105px;height:105px;object-fit:cover;border-radius:9px;border:2px solid #555}
+canvas{width:100%;max-width:640px;background:black;border-radius:12px;margin-top:15px}
+#status{color:#c4b5fd;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<a href="index.html">✦ Vidzora AI</a>
+</header>
+<main>
+<h1>Photos to Video Maker</h1>
+<p style="text-align:center;color:#b9bfd4">Turn your favourite photos into a video slideshow.</p>
+
+<div class="panel">
+<label>Select Photos</label>
+<input type="file" id="images" accept="image/*" multiple>
+<div id="previews"></div>
+
+<label>Seconds per photo</label>
+<select id="duration">
+<option value="2">2 seconds</option>
+<option value="3" selected>3 seconds</option>
+<option value="4">4 seconds</option>
+<option value="5">5 seconds</option>
+</select>
+
+<label>Background Music (optional)</label>
+<input type="file" id="music" accept="audio/*">
+
+<button id="make">Create Video</button>
+<button id="stop" disabled>Stop Video</button>
+<p id="status">Upload photos to get started.</p>
+<canvas id="canvas" width="1280" height="720"></canvas>
+<br>
+<a id="download" style="display:none;color:#c4b5fd" download="vidzora-video.webm">Download Your Video</a>
+</div>
+</main>
+
+<script>
+const imageInput=document.getElementById('images');
+const musicInput=document.getElementById('music');
+const previews=document.getElementById('previews');
+const canvas=document.getElementById('canvas');
+const ctx=canvas.getContext('2d');
+const statusText=document.getElementById('status');
+const make=document.getElementById('make');
+const stop=document.getElementById('stop');
+let selected=[], recorder, chunks=[], audio, audioURL, stopped=false;
+
+imageInput.addEventListener('change',()=>{
+ selected=[];
+ previews.innerHTML='';
+ [...imageInput.files].forEach(file=>{
+  if(!file.type.startsWith('image/'))return;
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   selected.push({img,url});
+   const thumb=img.cloneNode();
+   thumb.className='thumb';
+   previews.appendChild(thumb);
+   statusText.textContent=selected.length+' photos ready.';
+  };
+  img.src=url;
+ });
+});
+
+function drawImage(img){
+ ctx.fillStyle='#000';
+ ctx.fillRect(0,0,1280,720);
+ const scale=Math.min(1280/img.width,720/img.height);
+ const w=img.width*scale,h=img.height*scale;
+ ctx.drawImage(img,(1280-w)/2,(720-h)/2,w,h);
+}
+
+function wait(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
+
+make.onclick=async()=>{
+ if(!selected.length){alert('Please upload photos first.');return;}
+ if(!canvas.captureStream||!window.MediaRecorder){
+  alert('Your browser does not support video recording. Please try Chrome.');
+  return;
+ }
+ make.disabled=true;
+ stop.disabled=false;
+ stopped=false;
+ chunks=[];
+ document.getElementById('download').style.display='none';
+ const stream=canvas.captureStream(30);
+ let audioContext;
+ let musicElement;
+ let musicStream;
+ try{
+  if(musicInput.files[0]){
+   audioContext=new AudioContext();
+   await audioContext.resume();
+   musicElement=new Audio(URL.createObjectURL(musicInput.files[0]));
+   musicElement.loop=true;
+   const source=audioContext.createMediaElementSource(musicElement);
+   const destination=audioContext.createMediaStreamDestination();
+   source.connect(destination);
+   source.connect(audioContext.destination);
+   musicStream=destination.stream;
+   musicStream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  }
+  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+   ? 'video/webm;codecs=vp9':'video/webm';
+  recorder=new MediaRecorder(stream,{mimeType:mime});
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:'video/webm'});
+   const url=URL.createObjectURL(blob);
+   const link=document.getElementById('download');
+   link.href=url;
+   link.style.display='inline-block';
+   statusText.textContent='Your video is ready! Click Download Your Video.';
+   make.disabled=false;
+   stop.disabled=true;
+   if(musicElement)musicElement.pause();
+   if(audioContext)audioContext.close();
+   stream.getTracks().forEach(t=>t.stop());
+  };
+  recorder.start();
+  if(musicElement)await musicElement.play();
+  const seconds=Number(document.getElementById('duration').value);
+  for(let i=0;i<selected.length;i++){
+   if(stopped)break;
+   drawImage(selected[i].img);
+   statusText.textContent='Creating video: '+(i+1)+' / '+selected.length;
+   await wait(seconds*1000);
+  }
+  if(recorder.state==='recording')recorder.stop();
+ }catch(error){
+  statusText.textContent='Could not create video: '+error.message;
+  if(recorder&&recorder.state==='recording')recorder.stop();
+  else{make.disabled=false;stop.disabled=true;}
+ }
+};
+
+stop.onclick=()=>{
+ stopped=true;
+ stop.disabled=true;
+ statusText.textContent='Stopping video...';
+};
+</script>
+</body>
+</html>
